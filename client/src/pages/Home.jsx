@@ -11,6 +11,7 @@ import ProductSkeleton from '../components/ProductSkeleton';
 import { getLocalProductImage, getProductImage } from '../lib/productMedia';
 import { useCurrency } from '../context/CurrencyContext';
 import './Home.css';
+import { demoProducts } from '../data/demoProducts';
 
 const Home = () => {
     const [products, setProducts] = useState([]);
@@ -44,10 +45,10 @@ const Home = () => {
         try {
             setLoading(true);
             const res = await api.get('/products');
-            setProducts(res.data);
+            setProducts(Array.isArray(res.data) && res.data.length ? res.data : demoProducts);
         } catch (err) {
             console.error(err);
-            setProducts([]);
+            setProducts(demoProducts);
         } finally {
             setLoading(false);
         }

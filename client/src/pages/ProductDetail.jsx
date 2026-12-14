@@ -7,6 +7,7 @@ import { Heart, ShoppingBag, Truck, Shield, ArrowLeft, Star, Share2 } from 'luci
 import toast from 'react-hot-toast';
 import { getLocalProductImage, getProductImage } from '../lib/productMedia';
 import { useCurrency } from '../context/CurrencyContext';
+import { demoProducts } from '../data/demoProducts';
 
 const ProductDetail = () => {
     const { id } = useParams();
@@ -34,7 +35,12 @@ const ProductDetail = () => {
                 setSelectedSize(res.data.variants?.[0]?.size || '100ml');
             } catch (err) {
                 console.error("Failed to fetch product", err);
-                setProduct(null);
+                const demoProduct = demoProducts.find((item) => item._id === id);
+                setProduct(demoProduct || null);
+                if (demoProduct) {
+                    setSelectedImage(demoProduct.image);
+                    setSelectedSize(demoProduct.variants?.[0]?.size || '100ml');
+                }
             } finally {
                 setLoading(false);
             }

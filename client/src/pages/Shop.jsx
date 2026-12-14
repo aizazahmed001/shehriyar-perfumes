@@ -7,6 +7,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import ProductSkeleton from '../components/ProductSkeleton';
 import { getLocalProductImage, getProductImage } from '../lib/productMedia';
 import { useCurrency } from '../context/CurrencyContext';
+import { demoProducts } from '../data/demoProducts';
 
 const Shop = () => {
     const [products, setProducts] = useState([]);
@@ -38,12 +39,13 @@ const Shop = () => {
         try {
             setLoading(true);
             const res = await api.get('/products');
-            setProducts(res.data);
-            setFilteredProducts(res.data);
+            const collection = Array.isArray(res.data) && res.data.length ? res.data : demoProducts;
+            setProducts(collection);
+            setFilteredProducts(collection);
         } catch (err) {
             console.error(err);
-            setProducts([]);
-            setFilteredProducts([]);
+            setProducts(demoProducts);
+            setFilteredProducts(demoProducts);
         } finally {
             setLoading(false);
         }
