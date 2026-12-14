@@ -30,7 +30,13 @@ const AuthModal = ({ isOpen, onClose, mode: initialMode = 'login' }) => {
             onClose();
             setFormData({ name: '', email: '', password: '' });
         } catch (err) {
-            setError(err.response?.data?.error || 'Something went wrong');
+            if (err.response?.data?.error) {
+                setError(err.response.data.error);
+            } else if (err.code === 'ERR_NETWORK') {
+                setError('Unable to reach the server. Make sure the server is running on port 5001.');
+            } else {
+                setError('Unable to sign in. Please check your details and try again.');
+            }
         } finally {
             setLoading(false);
         }

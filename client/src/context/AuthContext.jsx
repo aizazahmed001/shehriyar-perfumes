@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     const login = async (email, password) => {
-        const res = await api.post('/auth/login', { email, password });
+        const res = await api.post('/auth/login', { email: email.trim().toLowerCase(), password });
         localStorage.setItem('token', res.data.token);
         setToken(res.data.token);
         setUser(res.data.user);
@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     const register = async (name, email, password) => {
-        const res = await api.post('/auth/register', { name, email, password });
+        const res = await api.post('/auth/register', { name: name.trim(), email: email.trim().toLowerCase(), password });
         localStorage.setItem('token', res.data.token);
         setToken(res.data.token);
         setUser(res.data.user);

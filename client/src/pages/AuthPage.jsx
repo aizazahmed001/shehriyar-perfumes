@@ -32,7 +32,13 @@ const AuthPage = () => {
                 navigate(from, { replace: true });
             }
         } catch (err) {
-            setError(err.response?.data?.error || 'Authentication failed');
+            if (err.response?.data?.error) {
+                setError(err.response.data.error);
+            } else if (err.code === 'ERR_NETWORK') {
+                setError('Unable to reach the server. Make sure the server is running on port 5001.');
+            } else {
+                setError('Unable to authenticate. Please check your details and try again.');
+            }
         }
     };
 
