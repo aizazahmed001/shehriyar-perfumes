@@ -1503,7 +1503,12 @@ app.use((err, req, res, next) => {
 // START SERVER
 // =====================================================
 
-const PORT = process.env.PORT || 5001;
+const configuredPort = process.env.PORT?.trim();
+const PORT = configuredPort ? Number(configuredPort) : 5001;
+
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+    throw new Error('PORT must be an integer between 1 and 65535');
+}
 
 const startServer = async () => {
     await connectToDatabase();

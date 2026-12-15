@@ -35,7 +35,7 @@ const AuthPage = () => {
             if (err.response?.data?.error) {
                 setError(err.response.data.error);
             } else if (err.code === 'ERR_NETWORK') {
-                setError('Unable to reach the server. Make sure the server is running on port 5001.');
+                setError('Unable to reach the configured API. Check the backend URL and deployment status.');
             } else {
                 setError('Unable to authenticate. Please check your details and try again.');
             }

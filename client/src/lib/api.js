@@ -2,7 +2,7 @@ import axios from "axios";
 
 const configuredApiUrl = import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV
-    ? "http://localhost:5001"
+    ? `http://localhost:${import.meta.env.VITE_API_PORT || 5001}`
     : "https://shehriyar-perfumes-production.up.railway.app");
 const API_URL = configuredApiUrl.replace(/\/$/, '').endsWith('/api')
   ? configuredApiUrl
