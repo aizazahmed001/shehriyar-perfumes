@@ -69,7 +69,8 @@ const MONGO_URI = process.env.MONGO_URI;
 // CORS
 // =====================================================
 
-const allowedOrigin = process.env.CLIENT_URL || true;
+const configuredClientUrl = process.env.CLIENT_URL?.trim().replace(/\/+$/, '');
+const allowedOrigin = configuredClientUrl || true;
 
 app.use(
     cors({
