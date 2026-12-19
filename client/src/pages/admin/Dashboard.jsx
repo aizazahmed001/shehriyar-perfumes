@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api, { withAuth } from '../../lib/api';
-import { TrendingUp, Users, DollarSign, ShoppingBag } from 'lucide-react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { ArrowRight, ArrowUpRight, Box, Clock3, DollarSign, Package, ShoppingBag, Sparkles, Users } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useAuth } from '../../context/AuthContext';
 import socket from '../../lib/socket';
+import { getProductImage } from '../../lib/productMedia';
+import './Dashboard.css';
 
 const AdminDashboard = () => {
     const { formatPrice } = useCurrency();
-    const { token } = useAuth();
+    const { token, user } = useAuth();
     const [loading, setLoading] = useState(true);
     const [stats, setStats] = useState({
         totalSales: 0,
@@ -54,137 +57,206 @@ const AdminDashboard = () => {
             }));
         });
 
-        socket.on('orderUpdate', (updatedOrder) => {
-            fetchData();
-        });
+        socket.on('orderUpdate', fetchData);
 
         return () => {
             socket.off('newProduct');
             socket.off('orderUpdate');
         };
-    }, []);
+    }, [token]);
 
-    const data = [
-        { name: 'Jan', sales: 4000 },
-        { name: 'Feb', sales: 3000 },
-        { name: 'Mar', sales: 2000 },
-        { name: 'Apr', sales: stats.totalSales },
-        { name: 'May', sales: 1890 },
-        { name: 'Jun', sales: 2390 },
-    ];
+    const chartData = (stats.recentOrders || []).slice(0, 6).reverse().map((order) => ({
+        name: new Date(order.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+        sales: Number(order.totalAmount) || 0
+    }));
+
+    const greeting = new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening';
+    const today = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-white">
-                <div className="w-12 h-12 border-t-2 border-black rounded-full animate-spin"></div>
+            <div className="min-h-[65vh] flex items-center justify-center">
+                <div className="w-10 h-10 border-2 border-[#d7b783] border-t-[#392a24] rounded-full animate-spin" role="status" aria-label="Loading dashboard" />
             </div>
         );
     }
 
+    const metrics = [
+        { label: 'Lifetime revenue', value: formatPrice(stats.totalSales), note: 'All recorded orders', icon: DollarSign, accent: 'gold' },
+        { label: 'Total orders', value: stats.totalOrders, note: 'Across every status', icon: ShoppingBag, accent: 'rose' },
+        { label: 'In the collection', value: stats.totalProducts, note: 'Products in your archive', icon: Box, accent: 'sage' },
+        { label: 'Needs attention', value: stats.pendingOrders, note: 'Orders awaiting action', icon: Clock3, accent: 'clay' },
+        { label: 'Delivered', value: stats.deliveredOrders, note: 'Successfully fulfilled', icon: Package, accent: 'ink' }
+    ];
+
     return (
-        <div className="pb-20 md:pb-0 font-sans">
-            <div className="flex flex-col mb-12 space-y-2">
-                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-black/40">Intelligence</p>
-                <h1 className="text-4xl font-serif">Store <span className="italic">Overview</span></h1>
-            </div>
+        <div className="admin-dashboard pb-20 md:pb-0 font-sans">
+            <section className="dashboard-welcome mb-6 sm:mb-8">
+                <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <p className="mb-3 inline-flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.3em] text-[#e2c99e]">
+                            <Sparkles className="h-3.5 w-3.5" /> Boutique overview
+                        </p>
+                        <h1 className="font-serif text-3xl leading-tight tracking-tight text-[#fffaf3] sm:text-4xl">
+                            {greeting}, <span className="italic text-[#e2c99e]">{user?.name?.split(' ')[0] || 'Admin'}.</span>
+                        </h1>
+                        <p className="mt-3 max-w-lg text-xs leading-6 text-white/60 sm:text-sm">
+                            A clear view of your store, from the latest orders to the fragrances your customers love.
+                        </p>
+                    </div>
+                    <div className="flex flex-col items-start gap-4 sm:items-end">
+                        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/45">{today}</p>
+                        <Link to="/admin/orders" className="dashboard-welcome-link">
+                            Review orders <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                    </div>
+                </div>
+                <span className="dashboard-welcome-orbit dashboard-welcome-orbit-one" aria-hidden="true" />
+                <span className="dashboard-welcome-orbit dashboard-welcome-orbit-two" aria-hidden="true" />
+            </section>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                {[
-                    { label: 'Total Revenue', value: formatPrice(stats.totalSales), icon: DollarSign },
-                    { label: 'Total Orders', value: stats.totalOrders, icon: ShoppingBag },
-                    { label: 'Total Products', value: stats.totalProducts, icon: TrendingUp },
-                    { label: 'Pending Orders', value: stats.pendingOrders, icon: ShoppingBag },
-                    { label: 'Delivered Orders', value: stats.deliveredOrders, icon: ShoppingBag }
-                ].map((stat, i) => (
-                    <div key={i} className="bg-white p-8 border border-black/5 hover:border-black transition-all">
-                        <div className="flex flex-col gap-6">
-                            <stat.icon className="w-5 h-5 opacity-20" />
-                            <div>
-                                <p className="text-[10px] font-black uppercase tracking-widest text-black/40 mb-1">{stat.label}</p>
-                                <h3 className="text-2xl font-bold tracking-tighter">{stat.value}</h3>
-                            </div>
+            <section aria-label="Store metrics" className="mb-7 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5 sm:gap-4">
+                {metrics.map((metric) => (
+                    <article key={metric.label} className={`dashboard-stat dashboard-stat-${metric.accent} min-w-0`}>
+                        <div className="mb-5 flex items-center justify-between gap-2">
+                            <span className="dashboard-stat-icon"><metric.icon className="h-4 w-4" /></span>
+                            <span className="h-px flex-1 bg-[#eee8df]" />
                         </div>
-                    </div>
+                        <p className="truncate text-[8px] font-black uppercase tracking-[0.14em] text-[#85776c] sm:text-[9px]">{metric.label}</p>
+                        <h2 className="mt-2 break-words font-serif text-2xl tracking-tight text-[#30231e] sm:text-3xl">{metric.value}</h2>
+                        <p className="mt-1 text-[9px] leading-4 text-[#9a8d82]">{metric.note}</p>
+                    </article>
                 ))}
-            </div>
+            </section>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-                {/* Sales Chart */}
-                <div className="bg-white p-10 border border-black/5">
-                    <div className="flex items-center justify-between mb-10">
-                        <h3 className="text-sm font-black uppercase tracking-[0.2em]">Sales Analytics</h3>
-                        <div className="text-[10px] text-black/40 font-bold uppercase tracking-widest">Monthly Frequency</div>
+            <section className="mb-5 grid grid-cols-1 gap-5 xl:grid-cols-[1.1fr_.9fr]">
+                <div className="dashboard-panel min-w-0 p-4 sm:p-7">
+                    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <p className="text-[8px] font-black uppercase tracking-[0.24em] text-[#a17d56]">Recent activity</p>
+                            <h2 className="mt-1 font-serif text-xl text-[#30231e] sm:text-2xl">Order value</h2>
+                        </div>
+                        <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-[#97897d]">Latest 6 orders</span>
                     </div>
-                    <div className="h-80 w-full grayscale contrast-125">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={data}>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eee" />
-                                <XAxis 
-                                    dataKey="name" 
-                                    tick={{ fontSize: 10, fontWeight: 900, fill: '#000' }} 
-                                    axisLine={{ stroke: '#000', strokeWidth: 0.5 }}
-                                    tickLine={false}
-                                />
-                                <YAxis 
-                                    tick={{ fontSize: 10, fontWeight: 900, fill: '#000' }}
-                                    axisLine={{ stroke: '#000', strokeWidth: 0.5 }}
-                                    tickLine={false}
-                                />
-                                <Tooltip 
-                                    contentStyle={{ borderRadius: '0', border: '1px solid #000', fontSize: '10px', textTransform: 'uppercase', fontWeight: 900 }}
-                                    cursor={{ fill: '#000', opacity: 0.05 }}
-                                />
-                                <Bar dataKey="sales" fill="#000" radius={[0, 0, 0, 0]} />
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </div>
+                    {chartData.length ? (
+                        <div className="h-64 w-full">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <BarChart data={chartData} margin={{ top: 8, right: 4, left: -16, bottom: 0 }}>
+                                    <CartesianGrid strokeDasharray="3 5" vertical={false} stroke="#eee8df" />
+                                    <XAxis dataKey="name" tick={{ fontSize: 9, fill: '#89796c' }} axisLine={false} tickLine={false} />
+                                    <YAxis tick={{ fontSize: 8, fill: '#a19487' }} axisLine={false} tickLine={false} tickFormatter={(value) => formatPrice(value)} />
+                                    <Tooltip
+                                        formatter={(value) => [formatPrice(value), 'Order value']}
+                                        contentStyle={{ borderRadius: 8, border: '1px solid #e8dfd3', boxShadow: '0 12px 30px rgba(49,34,25,.1)', fontSize: 11 }}
+                                        cursor={{ fill: '#f6f1e9' }}
+                                    />
+                                    <Bar dataKey="sales" fill="#b68b5b" radius={[5, 5, 0, 0]} maxBarSize={38} />
+                                </BarChart>
+                            </ResponsiveContainer>
+                        </div>
+                    ) : (
+                        <div className="flex h-64 flex-col items-center justify-center text-center">
+                            <ShoppingBag className="mb-3 h-6 w-6 text-[#c8b9a7]" />
+                            <p className="font-serif text-lg text-[#55463b]">Your first order is on its way.</p>
+                            <p className="mt-1 text-xs text-[#9a8d82]">Order activity will appear here.</p>
+                        </div>
+                    )}
                 </div>
 
-                {/* Recent Products */}
-                <div className="bg-white p-10 border border-black/5">
-                    <div className="flex items-center justify-between mb-10">
-                        <h3 className="text-sm font-black uppercase tracking-[0.2em]">Recent Acquisitions</h3>
-                        <div className="text-[10px] text-black/40 font-bold uppercase tracking-widest">Lately Added</div>
+                <div className="dashboard-panel min-w-0 p-4 sm:p-7">
+                    <div className="mb-5 flex items-end justify-between gap-3">
+                        <div>
+                            <p className="text-[8px] font-black uppercase tracking-[0.24em] text-[#a17d56]">Just added</p>
+                            <h2 className="mt-1 font-serif text-xl text-[#30231e] sm:text-2xl">The collection</h2>
+                        </div>
+                        <Link to="/admin/products" className="dashboard-text-link">Inventory <ArrowRight className="h-3.5 w-3.5" /></Link>
                     </div>
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left">
-                            <thead className="text-black/40 text-[9px] uppercase font-black border-b border-black/5">
-                                <tr>
-                                    <th className="px-4 py-4 tracking-widest">Fragment</th>
-                                    <th className="px-4 py-4 tracking-widest text-right">Value</th>
-                                    <th className="px-4 py-4 tracking-widest text-right">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-black/5">
-                                {stats.recentProducts && stats.recentProducts.map((product) => (
-                                    <tr key={product._id} className="group hover:bg-black/5 transition-colors">
-                                        <td className="px-4 py-6">
-                                            <div className="flex items-center space-x-4">
-                                                <div className="w-10 h-14 border border-black/5 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
-                                                    <img src={product.image} alt="" className="w-full h-full object-cover" />
-                                                </div>
-                                                <div className="text-[10px] font-black uppercase tracking-wider truncate max-w-[150px]">{product.name}</div>
-                                            </div>
-                                        </td>
-                                        <td className="px-4 py-6 text-[10px] font-black tracking-widest text-right">{formatPrice(product.price)}</td>
-                                        <td className="px-4 py-6 text-right">
-                                            <span className={`text-[8px] font-black uppercase tracking-[0.2em] border px-2 py-1 ${product.stock > 0 ? 'border-black text-black' : 'border-red-600 text-red-600'}`}>
-                                                {product.stock > 0 ? `Stock: ${product.stock}` : 'Depleted'}
-                                            </span>
-                                        </td>
-                                    </tr>
-                                ))}
-                                {(!stats.recentProducts || stats.recentProducts.length === 0) && (
+                    <div className="divide-y divide-[#f0ebe4]">
+                        {stats.recentProducts?.length ? stats.recentProducts.map((product) => (
+                            <article key={product._id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+                                <div className="h-14 w-11 shrink-0 overflow-hidden rounded-sm bg-[#eee6dc]">
+                                    <img src={getProductImage(product)} alt={product.name} className="h-full w-full object-cover" loading="lazy" />
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                    <h3 className="truncate text-[10px] font-black uppercase tracking-[0.08em] text-[#42332a]">{product.name}</h3>
+                                    <p className="mt-1 text-[10px] font-semibold text-[#9a7652]">{formatPrice(product.sellPrice || product.price)}</p>
+                                </div>
+                                <span className={`shrink-0 rounded-full px-2.5 py-1 text-[8px] font-black uppercase tracking-wider ${product.stock > 0 ? 'bg-[#edf2e8] text-[#55724d]' : 'bg-[#f9eae5] text-[#a4513b]'}`}>
+                                    {product.stock > 0 ? `${product.stock} left` : 'Sold out'}
+                                </span>
+                            </article>
+                        )) : (
+                            <div className="py-12 text-center">
+                                <Package className="mx-auto mb-3 h-6 w-6 text-[#c8b9a7]" />
+                                <p className="font-serif text-lg text-[#55463b]">Nothing in the archive yet.</p>
+                                <Link to="/admin/products" className="dashboard-text-link mt-3">Add a fragrance <ArrowRight className="h-3.5 w-3.5" /></Link>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </section>
+
+            <section className="dashboard-panel p-4 sm:p-7">
+                <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <p className="text-[8px] font-black uppercase tracking-[0.24em] text-[#a17d56]">Your customers</p>
+                        <h2 className="mt-1 font-serif text-xl text-[#30231e] sm:text-2xl">Latest orders</h2>
+                    </div>
+                    <Link to="/admin/orders" className="dashboard-text-link">All transactions <ArrowRight className="h-3.5 w-3.5" /></Link>
+                </div>
+                {stats.recentOrders?.length ? (
+                    <>
+                        <div className="hidden overflow-x-auto sm:block">
+                            <table className="w-full min-w-[520px] text-left">
+                                <thead className="border-b border-[#eee8df] text-[8px] font-black uppercase tracking-[0.16em] text-[#a09488]">
                                     <tr>
-                                        <td colSpan="3" className="text-center py-12 text-[10px] font-black uppercase tracking-widest text-black/10">Archive is empty</td>
+                                        <th className="pb-3 pr-4">Order</th>
+                                        <th className="pb-3 pr-4">Customer</th>
+                                        <th className="pb-3 pr-4">Date</th>
+                                        <th className="pb-3 pr-4">Status</th>
+                                        <th className="pb-3 text-right">Total</th>
                                     </tr>
-                                )}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody className="divide-y divide-[#f2ede7]">
+                                    {stats.recentOrders.slice(0, 5).map((order) => (
+                                        <tr key={order._id} className="text-[10px] text-[#5b4b40]">
+                                            <td className="py-4 pr-4 font-bold">#{order._id.slice(-6).toUpperCase()}</td>
+                                            <td className="max-w-[150px] truncate py-4 pr-4">{order.customerName || 'Guest customer'}</td>
+                                            <td className="py-4 pr-4 text-[#97897d]">{new Date(order.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</td>
+                                            <td className="py-4 pr-4">
+                                                <span className="inline-flex rounded-full bg-[#f3eee6] px-2.5 py-1 text-[8px] font-black uppercase tracking-wider text-[#7b6248]">{order.status}</span>
+                                            </td>
+                                            <td className="py-4 text-right font-bold text-[#3d3027]">{formatPrice(order.totalAmount)}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div className="divide-y divide-[#f2ede7] sm:hidden">
+                            {stats.recentOrders.slice(0, 5).map((order) => (
+                                <article key={order._id} className="flex items-start justify-between gap-3 py-4">
+                                    <div className="min-w-0">
+                                        <div className="mb-1 flex flex-wrap items-center gap-2">
+                                            <span className="text-[9px] font-black text-[#42332a]">#{order._id.slice(-6).toUpperCase()}</span>
+                                            <span className="rounded-full bg-[#f3eee6] px-2 py-1 text-[7px] font-black uppercase tracking-wider text-[#7b6248]">{order.status}</span>
+                                        </div>
+                                        <p className="truncate text-[10px] font-semibold text-[#5b4b40]">{order.customerName || 'Guest customer'}</p>
+                                        <p className="mt-1 text-[9px] text-[#97897d]">{new Date(order.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</p>
+                                    </div>
+                                    <span className="shrink-0 pt-1 text-[10px] font-bold text-[#3d3027]">{formatPrice(order.totalAmount)}</span>
+                                </article>
+                            ))}
+                        </div>
+                    </>
+                ) : (
+                    <div className="flex flex-col items-center justify-center py-9 text-center">
+                        <Users className="mb-3 h-6 w-6 text-[#c8b9a7]" />
+                        <p className="font-serif text-lg text-[#55463b]">No orders just yet.</p>
+                        <p className="mt-1 text-xs text-[#9a8d82]">When a customer checks out, their order will appear here.</p>
                     </div>
-                </div>
-            </div>
-        </div >
+                )}
+            </section>
+        </div>
     );
 };
 

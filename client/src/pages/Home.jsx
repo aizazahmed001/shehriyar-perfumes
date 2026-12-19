@@ -3,7 +3,7 @@ import api from '../lib/api';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
 import {
-    Star, Truck, ArrowRight, Crown, Flame, Flower2, Gift, Sparkles,
+    Truck, ArrowRight, Crown, Flame, Flower2, Gift, Sparkles,
     Clock3, BadgeCheck, PackageCheck
 } from 'lucide-react';
 import socket from '../lib/socket';
@@ -85,49 +85,41 @@ const Home = () => {
                 <div className="container mx-auto px-5 sm:px-8 relative z-10">
                     <div className="home-hero-layout grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
                         <div className="home-hero-copy max-w-2xl">
-                            <p className="home-eyebrow"><span /> The fragrance house · Est. 2026</p>
+                            <p className="home-eyebrow"><span /> The signature collection</p>
                             <h1 className="home-display-title">
-                                Leave a little <span>of yourself</span> in every room.
+                                A fragrance that feels like <span>you.</span>
                             </h1>
                             <p className="home-hero-description">
-                                Discover expressive fragrances shaped by precious woods, luminous florals, and the moments that stay with you.
+                                Discover fragrances for everyday wear, special occasions, and thoughtful gifts.
                             </p>
                             <div className="home-hero-actions">
                                 <a href="#products" className="home-primary-link">
-                                    Explore the collection <ArrowRight className="h-4 w-4" />
+                                    Shop fragrances <ArrowRight className="h-4 w-4" />
                                 </a>
                                 <Link to="/about" className="home-secondary-link">
                                     Our story <ArrowRight className="h-4 w-4" />
                                 </Link>
                             </div>
-                            <div className="home-hero-proof">
-                                <div className="home-proof-stars" aria-label="Rated 4.8 out of 5">
-                                    {[0, 1, 2, 3, 4].map((star) => <Star key={star} className="h-3 w-3 fill-current" />)}
-                                </div>
-                                <span>Made to be remembered</span>
-                            </div>
                         </div>
 
                         <div className="home-hero-art-wrap">
                             <div className="home-hero-art">
-                                <img src="/perfumes/luxury_oud_wood.jpg" alt="Luxury Oud Wood perfume" />
-                                <div className="home-art-overlay" />
-                                <span className="home-art-index">S · P / 01</span>
+                                <img
+                                    src="/perfumes/hero.webp"
+                                    alt="Luxury Oud Wood perfume bottle"
+                                    fetchPriority="high"
+                                />
                                 <div className="home-art-caption">
-                                    <span>THE SIGNATURE</span>
-                                    <strong>Oud Wood</strong>
+                                    <div>
+                                        <span>FEATURED FRAGRANCE</span>
+                                        <strong>Luxury Oud Wood</strong>
+                                    </div>
+                                    <span className="home-art-size">100 ml · Eau de Parfum</span>
                                 </div>
                             </div>
-                            <div className="home-art-seal" aria-hidden="true">
-                                <Sparkles className="h-5 w-5" />
-                                <span>SCENT<br />WITH SOUL</span>
-                            </div>
-                            <span className="home-art-side-note" aria-hidden="true">EAU DE PARFUM · 100 ML</span>
                         </div>
                     </div>
-                    <a href="#categories" className="home-scroll-cue">
-                        <span>Discover your scent</span><span className="home-scroll-line" />
-                    </a>
+                   
                 </div>
             </section>
 
@@ -136,10 +128,10 @@ const Home = () => {
                 <div className="container mx-auto px-5 sm:px-8">
                     <div className="grid grid-cols-2 md:grid-cols-4">
                         {[
-                            { icon: Truck, title: "COMPLIMENTARY DELIVERY", desc: "On all premium orders" },
-                            { icon: Clock3, title: "PRIORITY SHIPPING", desc: "Arrives in 48 hours" },
-                            { icon: BadgeCheck, title: "AUTHENTICITY", desc: "100% Original Selection" },
-                            { icon: PackageCheck, title: "LUXURY WRAPPING", desc: "Elegant gift options" },
+                            { icon: Truck, title: "SHIPPING", desc: "Options at checkout" },
+                            { icon: Clock3, title: "ORDER UPDATES", desc: "Track your order online" },
+                            { icon: BadgeCheck, title: "PRODUCT DETAILS", desc: "Notes, sizes, and descriptions" },
+                            { icon: PackageCheck, title: "GIFT SETS", desc: "Fragrances chosen for gifting" },
                         ].map((item, idx) => (
                             <div key={idx} className="home-feature-item">
                                 <item.icon className="h-5 w-5" strokeWidth={1.5} />
@@ -158,10 +150,10 @@ const Home = () => {
                 <div className="container mx-auto px-5 sm:px-8">
                     <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6">
                         <div className="space-y-2">
-                            <p className="home-section-kicker">Find your note</p>
-                            <h2 className="home-section-title">A world of <span>signatures</span></h2>
+                            <p className="home-section-kicker">Shop by collection</p>
+                            <h2 className="home-section-title">Find the right <span>fragrance</span></h2>
                         </div>
-                        <p className="max-w-sm text-sm leading-7 text-[#756a64]">From deep, enveloping woods to airy florals, explore the families that speak your language.</p>
+                        <p className="max-w-sm text-sm leading-7 text-[#756a64]">Browse the collection by style, shop for someone special, or find a new everyday scent.</p>
                     </div>
 
                     <div className="home-category-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
@@ -181,9 +173,9 @@ const Home = () => {
             <section id="products" className="home-gallery py-16 md:py-24">
                 <div className="container mx-auto px-4 sm:px-6">
                     <div className="flex flex-col items-center text-center mb-10 md:mb-24 space-y-3 sm:space-y-4">
-                        <p className="home-section-kicker">The considered collection</p>
-                        <h2 className="home-section-title">Find your <span>forever scent</span></h2>
-                        <p className="max-w-lg text-sm leading-7 text-[#756a64]">Small-batch compositions, chosen for the way they make a moment feel.</p>
+                        <p className="home-section-kicker">Browse our fragrances</p>
+                        <h2 className="home-section-title">A scent for <span>every occasion</span></h2>
+                        <p className="max-w-lg text-sm leading-7 text-[#756a64]">Compare fragrances, read the details, and choose the one that suits you.</p>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 md:gap-8 lg:gap-12">
@@ -216,10 +208,6 @@ const Home = () => {
                                             <Link to={`/product/${product._id}`} className="home-product-title">
                                                 <h3 className="font-serif text-xs sm:text-base md:text-xl truncate">{product.name}</h3>
                                             </Link>
-                                            <div className="flex items-center gap-1.5 sm:gap-2 opacity-40">
-                                                <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-black text-black" />
-                                                <span className="text-[8px] sm:text-[10px] font-bold tracking-widest uppercase">4.8 / 5.0</span>
-                                            </div>
                                         </div>
 
                                         <div className="flex items-center justify-between border-t border-black/5 pt-2 sm:pt-4">
@@ -249,10 +237,10 @@ const Home = () => {
                 <div className="container mx-auto px-5 sm:px-8">
                     <div className="home-note-panel">
                         <div className="home-note-decoration" aria-hidden="true"><Sparkles /></div>
-                        <p className="home-section-kicker">A note to remember</p>
-                        <h2>Wear what <span>moves you.</span></h2>
-                        <p>Fragrance is the invisible detail that makes an entrance unforgettable. Find the one that feels like you.</p>
-                        <Link to="/shop" className="home-note-link">Explore the edit <ArrowRight className="h-4 w-4" /></Link>
+                        <p className="home-section-kicker">Need a gift?</p>
+                        <h2>Make it <span>personal.</span></h2>
+                        <p>Explore fragrance gift sets or browse the full collection to find something they will enjoy wearing.</p>
+                        <Link to="/shop?category=Gift%20Sets" className="home-note-link">Shop gift sets <ArrowRight className="h-4 w-4" /></Link>
                     </div>
                 </div>
             </section>

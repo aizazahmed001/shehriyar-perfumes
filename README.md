@@ -57,7 +57,7 @@ Shehriyar Perfume isn't just an online store; it's a premium fragrance experienc
 ### 🛍️ Customer Experience
 
 * **Perfume Collection**: Elegant shop interface with filtering and browsing options.
-* **Detailed Product Profiles**: Product information, fragrance descriptions, specifications, and pricing.
+* **Detailed Product Profiles**: Product information, fragrance descriptions, specifications, pricing, and product photography.
 * **Secure Checkout**: Streamlined shopping cart and checkout experience.
 * **Order Tracking**: Real-time order status and logistical information through the customer dashboard.
 
@@ -65,7 +65,7 @@ Shehriyar Perfume isn't just an online store; it's a premium fragrance experienc
 
 * **Inventory Management**: Complete control over products, stock, and product information.
 * **Order Management**: Monitor and process customer orders in real time using Socket.io.
-* **Analytics Dashboard**: Overview of store performance and order-related metrics.
+* **Analytics Dashboard**: A responsive overview of store performance, recent order values, inventory, and transactions.
 
 ---
 

@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import api from '../lib/api';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
-import { Heart, ShoppingBag, Truck, Shield, ArrowLeft, Star, Share2 } from 'lucide-react';
+import { Heart, Truck, Shield, ArrowLeft, Share2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { getLocalProductImage, getProductImage } from '../lib/productMedia';
 import { useCurrency } from '../context/CurrencyContext';
@@ -85,7 +85,7 @@ const ProductDetail = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-20 lg:gap-32">
                     {/* Left Column: Image Gallery */}
                     <div className="space-y-8 md:space-y-12">
-                        <div className="bg-white aspect-square border border-black/5 flex items-center justify-center relative overflow-hidden group">
+                        <div className="bg-[#eee6dc] aspect-square border border-black/5 flex items-center justify-center relative overflow-hidden group">
                             <img
                                 src={selectedImage || getProductImage(product)}
                                 onError={(event) => {
@@ -93,7 +93,7 @@ const ProductDetail = () => {
                                     event.currentTarget.src = getLocalProductImage(product);
                                 }}
                                 alt={product.name}
-                                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105"
+                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                             />
                             <div className="absolute top-6 right-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <button className="p-3 bg-white/80 backdrop-blur-md rounded-full text-black hover:bg-black hover:text-white transition-all">
@@ -117,7 +117,7 @@ const ProductDetail = () => {
                                                 event.currentTarget.src = getLocalProductImage(product);
                                             }}
                                             alt={`Thumbnail ${i + 1}`}
-                                            className="w-full h-full object-cover grayscale"
+                                            className="w-full h-full object-cover"
                                         />
                                     </div>
                                 ))}
@@ -131,10 +131,6 @@ const ProductDetail = () => {
                             <span className="text-[10px] uppercase tracking-[0.4em] font-black text-black/40 border-b border-black/40 pb-1">
                                 {product.category}
                             </span>
-                            <div className="flex items-center gap-2 opacity-40">
-                                <Star className="w-3 h-3 fill-black text-black" />
-                                <span className="text-[10px] font-black tracking-widest uppercase">4.8 / 5.0</span>
-                            </div>
                         </div>
 
                         <h1 className="text-3xl md:text-5xl font-serif mb-6 md:mb-8 leading-tight">
@@ -263,21 +259,9 @@ const ProductDetail = () => {
                             </div>
                         )}
                         {activeTab === 'reviews' && (
-                            <div className="space-y-12">
-                                <p className="text-lg font-serif italic text-black mb-8">Shared Experiences</p>
-                                {[1, 2].map((review) => (
-                                    <div key={review} className="border-b border-black/5 pb-12 last:border-0 last:pb-0">
-                                        <div className="flex items-center gap-4 mb-4">
-                                            <div className="flex gap-1">
-                                                {[...Array(5)].map((_, i) => <Star key={i} className="w-2.5 h-2.5 fill-black text-black" />)}
-                                            </div>
-                                            <span className="text-[10px] font-black uppercase tracking-widest">Exquisite selection</span>
-                                        </div>
-                                        <p className="text-xs text-black/60 leading-relaxed max-w-xl">"A truly unique balance of notes. The longevity is impressive, staying with me throughout the day in a subtle, sophisticated way."</p>
-                                        <p className="text-[8px] text-black/20 font-black uppercase tracking-[0.3em] mt-6">Verified Collector / 03.2024</p>
-                                    </div>
-                                ))}
-                            </div>
+                            <p className="max-w-xl py-6 text-sm leading-7 text-black/55">
+                                Customer reviews haven&apos;t been added for this fragrance yet.
+                            </p>
                         )}
                     </div>
                 </div>
