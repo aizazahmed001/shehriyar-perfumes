@@ -4,6 +4,7 @@ import { Package, ChevronDown, Trash2, CheckCircle2, Clock, Truck, ShieldCheck }
 import socket from '../../lib/socket';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useAuth } from '../../context/AuthContext';
+import { getProductImage } from '../../lib/productMedia';
 
 const AdminOrders = () => {
     const { formatPrice } = useCurrency();
@@ -180,7 +181,7 @@ const AdminOrders = () => {
                                 <div key={idx} className="flex items-center gap-6 p-4 border border-black/5 hover:border-black/10 transition-colors">
                                     <div className="w-14 h-20 border border-black/5 overflow-hidden grayscale contrast-125">
                                         <img
-                                            src={item.productId?.image || item.productId?.images?.[0]}
+                                            src={getProductImage(item.productId)}
                                             alt=""
                                             className="w-full h-full object-cover"
                                         />

@@ -28,7 +28,7 @@ const About = () => {
                         </div>
                         <div className="about-hero-image relative aspect-[4/5] w-full max-w-md justify-self-center overflow-hidden border border-white/15 lg:justify-self-end">
                             <img
-                                src="/perfumes/luxury_oud_wood.jpg"
+                                src="/perfumes/hero.webp"
                                 alt="Luxury Oud Wood fragrance from the Sheriyar collection"
                                 className="h-full w-full object-cover grayscale-[0.2] transition-transform duration-1000 hover:scale-105"
                             />

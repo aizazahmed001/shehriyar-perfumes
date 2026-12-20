@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { Heart, Truck, Shield, ArrowLeft, Share2 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { getLocalProductImage, getProductImage } from '../lib/productMedia';
+import { getLocalProductImage, getProductImage, getProductImages } from '../lib/productMedia';
 import { useCurrency } from '../context/CurrencyContext';
 import { demoProducts } from '../data/demoProducts';
 
@@ -27,18 +27,14 @@ const ProductDetail = () => {
             try {
                 const res = await api.get(`/products/${id}`);
                 setProduct(res.data);
-                if (res.data.images && res.data.images.length > 0) {
-                    setSelectedImage(res.data.images[0]);
-                } else {
-                    setSelectedImage(res.data.image);
-                }
+                setSelectedImage(getProductImage(res.data));
                 setSelectedSize(res.data.variants?.[0]?.size || '100ml');
             } catch (err) {
                 console.error("Failed to fetch product", err);
                 const demoProduct = demoProducts.find((item) => item._id === id);
                 setProduct(demoProduct || null);
                 if (demoProduct) {
-                    setSelectedImage(demoProduct.image);
+                    setSelectedImage(getProductImage(demoProduct));
                     setSelectedSize(demoProduct.variants?.[0]?.size || '100ml');
                 }
             } finally {
@@ -66,7 +62,7 @@ const ProductDetail = () => {
     if (!product) return <div className="min-h-screen flex items-center justify-center font-serif italic text-2xl">Fragment not found</div>;
 
     const inWishlist = isInWishlist(product._id);
-    const images = product.images && product.images.length > 0 ? product.images : [product.image];
+    const images = getProductImages(product);
     const selectedVariant = product.variants?.find((variant) => variant.size === selectedSize);
     const selectedPrice = selectedVariant?.price || product.sellPrice || product.price;
 

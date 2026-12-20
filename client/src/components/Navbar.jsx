@@ -7,6 +7,7 @@ import AuthModal from './AuthModal';
 import UserAvatar from './UserAvatar';
 import api from '../lib/api';
 import { useCurrency } from '../context/CurrencyContext';
+import { getProductImage } from '../lib/productMedia';
 
 const Navbar = () => {
     const { cart } = useCart();
@@ -102,7 +103,7 @@ const Navbar = () => {
                                             className="w-full flex items-center space-x-4 p-3 hover:bg-black hover:text-white transition group border-b border-gray-50 last:border-0"
                                         >
                                             <img
-                                                src={product.image || 'https://via.placeholder.com/50'}
+                                                src={getProductImage(product)}
                                                 alt={product.name}
                                                 className="w-12 h-12 object-cover grayscale group-hover:grayscale-0 transition-all"
                                             />
@@ -247,7 +248,7 @@ const Navbar = () => {
                                             onClick={() => handleSearchSelect(product._id)}
                                             className="w-full flex items-center space-x-4 p-4 hover:bg-black hover:text-white transition border-b border-gray-50 last:border-0"
                                         >
-                                            <img src={product.image} className="w-12 h-12 object-cover grayscale" />
+                                            <img src={getProductImage(product)} alt={product.name} className="w-12 h-12 object-cover grayscale" />
                                             <div className="flex-1 text-left">
                                                 <p className="font-bold text-sm tracking-tight">{product.name}</p>
                                                 <p className="text-[10px] uppercase opacity-60 tracking-widest">{product.category}</p>

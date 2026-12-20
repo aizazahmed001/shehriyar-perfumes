@@ -6,12 +6,12 @@ require('dotenv').config();
 const Product = require('./models/Product');
 
 const imageByProduct = {
-    'Blue Jasmine EDP': '/perfumes/midnight_jasmine.jpg',
+    'Blue Jasmine EDP': '/perfumes/floral_mist.jpg',
     'Flora Gorgeous Jasmine EDP': '/perfumes/floral_mist.jpg',
-    'Stronger With You Parfum': '/perfumes/smoked_tobacco___vanilla.jpg',
+    'Stronger With You Parfum': '/perfumes/hero.webp',
     'Sauvage Parfum': '/perfumes/arctic_frost.jpg',
     'Bleu De Pour Homme Parfum': '/perfumes/citrus_zest___mint.jpg',
-    'Be EDT': '/perfumes/luxury_oud_wood.jpg',
+    'Be EDT': '/perfumes/citrus_zest___mint.jpg',
     'Femme EDP': '/perfumes/velvet_rose___oud.jpg',
     'Merry Me': '/perfumes/mystical_patchouli.jpg'
 };

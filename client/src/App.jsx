@@ -33,6 +33,10 @@ function AppContent() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
 
+  React.useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   React.useEffect(() => {
     // Dynamic Title
     document.title = isAdminRoute ? "Admin Panel | Perfume Store" : "Perfume Store | Luxury Fragrances";

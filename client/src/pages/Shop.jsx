@@ -6,6 +6,7 @@ import { Plus, Filter, SlidersHorizontal, Heart, Star } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import ProductSkeleton from '../components/ProductSkeleton';
 import { getLocalProductImage, getProductImage } from '../lib/productMedia';
+import { categoryMatches } from '../lib/productCategories';
 import { useCurrency } from '../context/CurrencyContext';
 import { demoProducts } from '../data/demoProducts';
 
@@ -13,7 +14,7 @@ const Shop = () => {
     const [products, setProducts] = useState([]);
     const [filteredProducts, setFilteredProducts] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [searchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'All');
     const [sortBy, setSortBy] = useState('default');
     const { addToCart } = useCart();
@@ -21,10 +22,7 @@ const Shop = () => {
     const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
 
     useEffect(() => {
-        const categoryParam = searchParams.get('category');
-        if (categoryParam) {
-            setSelectedCategory(categoryParam);
-        }
+        setSelectedCategory(searchParams.get('category') || 'All');
     }, [searchParams]);
 
     useEffect(() => {
@@ -53,10 +51,21 @@ const Shop = () => {
 
     const categories = ['All', ...new Set(products.map(p => p.category))];
 
+    const selectCategory = (category) => {
+        setSelectedCategory(category);
+        const nextSearchParams = new URLSearchParams(searchParams);
+        if (category === 'All') {
+            nextSearchParams.delete('category');
+        } else {
+            nextSearchParams.set('category', category);
+        }
+        setSearchParams(nextSearchParams);
+    };
+
     const filterAndSort = () => {
         let filtered = selectedCategory === 'All'
             ? products
-            : products.filter(p => p.category === selectedCategory);
+            : products.filter(p => categoryMatches(p.category, selectedCategory));
 
         if (sortBy === 'price-low') {
             filtered = [...filtered].sort((a, b) => {
@@ -92,8 +101,8 @@ const Shop = () => {
                             {categories.map(cat => (
                                 <button
                                     key={cat}
-                                    onClick={() => setSelectedCategory(cat)}
-                                    className={`text-[9px] md:text-[10px] uppercase tracking-widest px-5 md:px-6 py-2.5 font-black border transition-all ${selectedCategory === cat
+                                    onClick={() => selectCategory(cat)}
+                                    className={`text-[9px] md:text-[10px] uppercase tracking-widest px-5 md:px-6 py-2.5 font-black border transition-all ${selectedCategory === cat || (selectedCategory !== 'All' && categoryMatches(selectedCategory, cat))
                                         ? 'bg-black text-white border-black'
                                         : 'bg-white text-black/40 border-black/5 hover:border-black hover:text-black'
                                         }`}

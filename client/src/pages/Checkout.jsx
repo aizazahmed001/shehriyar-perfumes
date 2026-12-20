@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { CreditCard, Banknote, ShoppingBag, Truck, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useCurrency } from '../context/CurrencyContext';
+import { getProductImage } from '../lib/productMedia';
 
 const Checkout = () => {
     const { cart, clearCart } = useCart();
@@ -232,7 +233,7 @@ const Checkout = () => {
                                 {cart.map(item => (
                                     <div key={item._id} className="flex gap-4 pb-4 border-b border-black/5 last:border-0 last:pb-0">
                                         <div className="w-12 h-16 border border-black/5 aspect-[3/4] flex-shrink-0">
-                                            <img src={item.image} alt={item.name} className="w-full h-full object-cover grayscale" />
+                                            <img src={getProductImage(item)} alt={item.name} className="w-full h-full object-cover grayscale" />
                                         </div>
                                         <div className="flex-1 space-y-1">
                                             <h3 className="text-[10px] font-black uppercase tracking-wider text-black line-clamp-1">{item.name}</h3>

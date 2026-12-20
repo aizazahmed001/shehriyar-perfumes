@@ -158,7 +158,11 @@ const Home = () => {
 
                     <div className="home-category-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                         {categories.map((cat, idx) => (
-                            <Link key={idx} to={`/shop?category=${cat.name}`} className={`home-category-card home-category-card-${idx + 1} group`}>
+                            <Link
+                                key={idx}
+                                to={{ pathname: '/shop', search: `?${new URLSearchParams({ category: cat.name })}` }}
+                                className={`home-category-card home-category-card-${idx + 1} group`}
+                            >
                                 <span className="home-category-number">0{idx + 1}</span>
                                 <cat.icon className="home-category-icon" strokeWidth={1.25} />
                                 <span className="home-category-name">{cat.name}</span>

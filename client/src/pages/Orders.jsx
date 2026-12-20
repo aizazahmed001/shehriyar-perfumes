@@ -6,6 +6,7 @@ import { Package, Clock, XCircle, CheckCircle } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
 import { useCurrency } from '../context/CurrencyContext';
+import { getProductImage } from '../lib/productMedia';
 
 const Orders = () => {
     const [orders, setOrders] = useState([]);
@@ -97,7 +98,7 @@ const Orders = () => {
                                     {order.products?.map((item, idx) => (
                                         <div key={idx} className="w-10 h-14 border border-black/5 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700" title={item.productId?.name}>
                                             <img
-                                                src={item.productId?.image || item.productId?.images?.[0]}
+                                                src={getProductImage(item.productId)}
                                                 alt=""
                                                 className="h-full w-full object-cover"
                                             />

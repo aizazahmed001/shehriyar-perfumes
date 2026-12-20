@@ -5,6 +5,7 @@ import { Trash2, ShoppingBag, Plus, Minus, CreditCard, MapPin, User as UserIcon,
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import { useCurrency } from '../context/CurrencyContext';
+import { getProductImage } from '../lib/productMedia';
 
 const Cart = () => {
     const { cart, removeFromCart, updateQuantity, cartTotal, clearCart } = useCart();
@@ -61,7 +62,7 @@ const Cart = () => {
                             <div key={item._id} className="group relative flex flex-col sm:flex-row items-center gap-6 md:gap-8 pb-8 md:pb-12 border-b border-black/5 last:border-0 animate-fadeIn">
                                 <div className="w-32 sm:w-40 aspect-[3/4] overflow-hidden border border-black/5 group-hover:border-black transition-all flex-shrink-0">
                                     <img
-                                        src={item.image}
+                                        src={getProductImage(item)}
                                         alt={item.name}
                                         className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                                     />

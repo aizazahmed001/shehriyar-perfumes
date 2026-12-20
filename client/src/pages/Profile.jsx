@@ -5,6 +5,7 @@ import { User, Mail, Phone, MapPin, Edit2, Save, X, Heart, ShoppingBag, Calendar
 import { Link } from 'react-router-dom';
 import UserAvatar from '../components/UserAvatar';
 import { useCurrency } from '../context/CurrencyContext';
+import { getProductImage } from '../lib/productMedia';
 
 const Profile = () => {
     const { user, updateProfile } = useAuth();
@@ -198,7 +199,7 @@ const Profile = () => {
                                         >
                                             <div className="w-16 h-20 border border-black/5 overflow-hidden flex-shrink-0">
                                                 <img
-                                                    src={item.image || item.images?.[0]}
+                                                    src={getProductImage(item)}
                                                     alt={item.name}
                                                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                                                 />
