@@ -11,7 +11,14 @@ const localImageNames = {
     'The Royal Collection': 'the_royal_collection.jpg',
     'Midnight Trio': 'midnight_trio.jpg',
     'Golden Amber': 'citrus_zest___mint.jpg',
-    'Floral Mist': 'floral_mist.jpg'
+    'Floral Mist': 'floral_mist.jpg',
+    'Blue Jasmine EDP': '8057971188000.webp',
+    'Be EDT': '88300104437.webp',
+    'Femme EDP': '737052041353.webp',
+    'Bleu De Pour Homme Parfum': '3145891071801.webp',
+    'Sauvage Parfum': '3348901486385.webp',
+    'Stronger With You Parfum': '3614274219579.webp',
+    'Flora Gorgeous Jasmine EDP': '3616303048181.webp'
 };
 
 const defaultProductImage = '/perfumes/hero.webp';
@@ -29,10 +36,10 @@ const isWatermarkedImage = (image) => {
     return Boolean(filename && watermarkedImages.has(filename));
 };
 
-const isProjectImage = (image) => {
+const isUploadedImage = (image) => {
     try {
         const pathname = new URL(image, 'http://localhost').pathname.toLowerCase();
-        return pathname.startsWith('/perfumes/') || pathname.startsWith('/uploads/');
+        return pathname.startsWith('/uploads/');
     } catch {
         return false;
     }
@@ -46,12 +53,11 @@ export const getProductImages = (product) => {
         ...(Array.isArray(product.images) ? product.images : [])
     ].filter((image) => typeof image === 'string' && image.trim() && !isWatermarkedImage(image)))];
 
-    const localImage = localImageNames[product.name];
-    if (localImage) {
-        const projectImages = productImages.filter(isProjectImage);
-        return projectImages.length ? projectImages : [`/perfumes/${localImage}`];
-    }
+    const uploadedImages = productImages.filter(isUploadedImage);
+    if (uploadedImages.length) return uploadedImages;
 
+    const localImage = localImageNames[product.name];
+    if (localImage) return [`/perfumes/${localImage}`];
     if (productImages.length) return productImages;
 
     return [defaultProductImage];

@@ -61,6 +61,22 @@ const Home = () => {
         { name: 'Gift Sets', icon: Gift },
     ];
 
+    const additionalFeaturedNames = [
+        'Blue Jasmine EDP',
+        'Be EDT',
+        'Femme EDP',
+        'Bleu De Pour Homme Parfum',
+        'Sauvage Parfum',
+        'Stronger With You Parfum',
+        'Flora Gorgeous Jasmine EDP',
+    ];
+    const featuredProducts = [
+        ...products.slice(0, 8),
+        ...products.filter((product) => additionalFeaturedNames.includes(product.name)),
+    ].filter((product, index, list) =>
+        list.findIndex((item) => item._id === product._id) === index
+    );
+
     return (
         <div className="bg-white min-h-screen">
             {/* Hero Section */}
@@ -186,7 +202,7 @@ const Home = () => {
                         {loading ? (
                             <ProductSkeleton count={4} />
                         ) : (
-                            products.slice(0, 8).map((product) => (
+                            featuredProducts.map((product) => (
                                 <div
                                     key={product._id}
                                     className="home-product-card group relative flex flex-col space-y-2.5 sm:space-y-4 md:space-y-5 animate-fadeIn"

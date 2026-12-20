@@ -30,6 +30,24 @@ describe('product image selection', () => {
         })).toBe('/uploads/custom-jasmine.jpg');
     });
 
+    it('uses the supplied local photos for the seven existing branded products', () => {
+        const products = {
+            'Blue Jasmine EDP': '8057971188000.webp',
+            'Be EDT': '88300104437.webp',
+            'Femme EDP': '737052041353.webp',
+            'Bleu De Pour Homme Parfum': '3145891071801.webp',
+            'Sauvage Parfum': '3348901486385.webp',
+            'Stronger With You Parfum': '3614274219579.webp',
+            'Flora Gorgeous Jasmine EDP': '3616303048181.webp'
+        };
+
+        for (const [name, image] of Object.entries(products)) {
+            expect(getProductImage({ name, image: '/perfumes/floral_mist.jpg' }))
+                .toBe(`/perfumes/${image}`);
+            expect(existsSync(join(publicDirectory, 'perfumes', image))).toBe(true);
+        }
+    });
+
     it('skips watermarked entries while retaining clean product images', () => {
         expect(getProductImages({
             name: 'Unlisted Fragrance',

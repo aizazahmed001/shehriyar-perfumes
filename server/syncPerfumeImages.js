@@ -6,13 +6,13 @@ require('dotenv').config();
 const Product = require('./models/Product');
 
 const imageByProduct = {
-    'Blue Jasmine EDP': '/perfumes/floral_mist.jpg',
-    'Flora Gorgeous Jasmine EDP': '/perfumes/floral_mist.jpg',
-    'Stronger With You Parfum': '/perfumes/hero.webp',
-    'Sauvage Parfum': '/perfumes/arctic_frost.jpg',
-    'Bleu De Pour Homme Parfum': '/perfumes/citrus_zest___mint.jpg',
-    'Be EDT': '/perfumes/citrus_zest___mint.jpg',
-    'Femme EDP': '/perfumes/velvet_rose___oud.jpg',
+    'Blue Jasmine EDP': '/perfumes/8057971188000.webp',
+    'Flora Gorgeous Jasmine EDP': '/perfumes/3616303048181.webp',
+    'Stronger With You Parfum': '/perfumes/3614274219579.webp',
+    'Sauvage Parfum': '/perfumes/3348901486385.webp',
+    'Bleu De Pour Homme Parfum': '/perfumes/3145891071801.webp',
+    'Be EDT': '/perfumes/88300104437.webp',
+    'Femme EDP': '/perfumes/737052041353.webp',
     'Merry Me': '/perfumes/mystical_patchouli.jpg'
 };
 
