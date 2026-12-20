@@ -58,7 +58,7 @@ const Navbar = () => {
         setSearchQuery('');
         setShowSearch(false);
         setSearchResults([]);
-        navigate('/shop');
+        navigate(`/product/${productId}`);
     };
 
     return (
